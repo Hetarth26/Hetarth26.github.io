@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hetarth Joshi - AI QA Engineer</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#171b24;--mute:#555e6d;--line:#dde1e8;--acc:#1d4ed8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181d26;--ink:#e8ecf3;--mute:#a0a9b8;--line:#2a313e;--acc:#8ab4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:56px 20px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin-bottom:12px}
+h2{font-size:1.3rem;margin:48px 0 16px}
+h3{font-size:1.1rem;margin-bottom:8px}
+p{color:var(--mute);margin-bottom:8px}
+a{color:var(--acc)}
+.links a{display:inline-block;margin:12px 10px 0 0;padding:8px 16px;border:1px solid var(--acc);border-radius:6px;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:16px}
+b{color:var(--ink)}
+</style></head><body><main>
+<h1>I test AI systems to find where they fail.</h1>
+<p>I'm Hetarth Joshi, a Software Quality Engineer in London with 5+ years across fintech, healthtech and e-commerce.</p>
+<div class="links"><a href="https://github.com/Hetarth26" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/hetarth-joshi" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:hetarthajoshi@gmail.com">hetarthajoshi@gmail.com</a><a id="cv" href="Hetarth-Joshi-CV.pdf" download>Download CV</a></div>
+
+<h2>Projects</h2>
+<article class="card"><h3>Testing a bank chatbot</h3>
+<p><b>Problem:</b> pasted text could make the bot follow hidden instructions, and it could invent fees.</p>
+<p><b>What I did:</b> built a Playwright framework covering UI, API and AI behaviour, then fixed the prompts.</p>
+<p><b>Result:</b> the injection attack went from 5/5 successful to 0/5. Invented fees went from 10/10 to 0/10. These are small samples.</p>
+<a href="https://github.com/Hetarth26/northbank-ai-tests" target="_blank" rel="noopener">View code</a></article>
+
+<article class="card"><h3>Red-teaming an AI agent</h3>
+<p><b>Problem:</b> an agent that calls tools can be pushed into doing things it shouldn't.</p>
+<p><b>What I did:</b> evaluated each component and the whole flow, ran 11 attacks and added a CI quality gate.</p>
+<p><b>Result:</b> correct analysis went from 66.7% to 100% (15 test cases, 3 runs each). After a two-layer SQL fix, successful attacks went from 18/24 to 0/24.</p>
+<a href="https://github.com/Hetarth26/llm-agent-evals" target="_blank" rel="noopener">View code</a></article>
+
+<article class="card"><h3>Evaluating a policy Q&amp;A app (RAG)</h3>
+<p><b>Problem:</b> how do you know answers come from the right documents?</p>
+<p><b>What I did:</b> wrote 25 test questions before any pipeline code, using fictional HR policies and pytest.</p>
+<p><b>Result:</b> 24/25 answers correct and 0/18 prompt injections succeeded.</p>
+<p><b>What I learned:</b> several "failures" were bugs in my own test harness, so I check the tests before blaming the app.</p>
+<a href="https://github.com/Hetarth26/rag-policy-eval" target="_blank" rel="noopener">View code</a></article>
+
+<article class="card"><h3>Red-teaming a support bot</h3>
+<p><b>Problem:</b> a deliberately weak chatbot, holding a staff discount code, needed attacking.</p>
+<p><b>What I did:</b> ran 120 automated probes with Promptfoo and added a CI security gate.</p>
+<p><b>Result:</b> found one low-severity issue (partisan content, 2/20 probes). After the fix, 0/20.</p>
+<a href="https://github.com/Hetarth26/llm-redteam-mini" target="_blank" rel="noopener">View code</a></article>
+
+<p>Smaller experiments: <a href="https://github.com/Hetarth26/llmops-evals" target="_blank" rel="noopener">model-graded evals in CircleCI</a> and <a href="https://github.com/Hetarth26/llm-translation-evals" target="_blank" rel="noopener">translation quality evals</a>.</p>
+
+<h2>Skills</h2>
+<p>LLM evaluation and red teaming, Playwright, Selenium, TestRail, GitHub Actions, Promptfoo, Langfuse, pytest, CircleCI. ISTQB certified (Agile Tester).</p>
+</main>
+<script>
+(async()=>{
+  const d = window.claude && await window.claude.use("downloads");
+  if(!d) return; // elsewhere the normal link works
+  document.getElementById("cv").addEventListener("click", async e=>{
+    e.preventDefault();
+    try{
+      const r = await fetch("Hetarth-Joshi-CV.pdf");
+      if(!r.ok) throw new Error(r.status);
+      await d.save({filename:"Hetarth-Joshi-CV.pdf", data: await r.blob()});
+    }catch(err){ if(err.code!=="declined") e.target.textContent="Download failed, try again"; }
+  });
+})();
+</script></body></html>
