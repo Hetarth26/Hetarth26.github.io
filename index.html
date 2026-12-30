@@ -58,9 +58,9 @@ b{color:var(--ink)}
   document.getElementById("cv").addEventListener("click", async e=>{
     e.preventDefault();
     try{
-      const r = await fetch("Hetarth-Joshi-CV.pdf");
+      const r = await fetch("Hetarth-Joshi_CV.pdf");
       if(!r.ok) throw new Error(r.status);
-      await d.save({filename:"Hetarth-Joshi-CV.pdf", data: await r.blob()});
+      await d.save({filename:"Hetarth-Joshi_CV.pdf", data: await r.blob()});
     }catch(err){ if(err.code!=="declined") e.target.textContent="Download failed, try again"; }
   });
 })();
